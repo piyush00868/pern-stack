@@ -6,6 +6,7 @@ import { getProductById } from '../controllers/product.controller.js';
 import { deleteProduct } from '../controllers/product.controller.js';
 import { filterProduct } from '../controllers/product.controller.js';
 import { orderProduct } from '../controllers/product.controller.js';
+import { paginateProduct } from '../controllers/product.controller.js';
 const productRouter = express.Router();
 
 // Define your product routes here
@@ -16,4 +17,5 @@ productRouter.put('/update/:id', updateProduct);
 productRouter.delete('/delete/:id', deleteProduct);
 productRouter.get('/orderby', orderProduct);
 productRouter.get('/filter', filterProduct);
+productRouter.get('/paginate', paginateProduct);
 export default productRouter;
