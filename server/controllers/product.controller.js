@@ -91,7 +91,7 @@ export const deleteProduct = async(req,res)=>{
     }
 }
 
-// filteration
+// filteration by name and price where clause
 
 export const  filterProduct = async(req,res)=>{
     try{
@@ -110,6 +110,32 @@ export const  filterProduct = async(req,res)=>{
         })
         res.status(200).json({products})
     }catch (error) {
+        console.error('Error filtering products:', error);
+        res.status(500).json({ message: 'Error filtering products', error: error.message });
+    }
+}
+
+// fileter using order by clause (sorting ascending or descending order)
+
+export const  orderProduct = async(req,res)=>{
+    try{
+        const minPrice = Number(req.query.price) || 0;
+        const name = req.query.name || '';
+        const products = await prisma.product.findMany({
+            where:{
+                price:{
+                    gte:minPrice
+                },
+            },
+            orderBy:{
+                price:"asc" // Change to "desc" for descending order
+            }
+        })
+        res.status(200).json({products})
+    }catch (error) {
+        if (error.code === 'P2025') {
+            return res.status(404).json({ message: 'Product not found' });
+        }
         console.error('Error filtering products:', error);
         res.status(500).json({ message: 'Error filtering products', error: error.message });
     }
