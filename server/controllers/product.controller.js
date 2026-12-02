@@ -233,20 +233,16 @@ export const getCategoryWithProducts = async (req, res) => {
       //   products: true,
       // },
     });
-    res
-      .status(200)
-      .json({
-        message: "Categories with products retrieved successfully",
-        categories,
-      });
+    res.status(200).json({
+      message: "Categories with products retrieved successfully",
+      categories,
+    });
   } catch (error) {
     console.error("Error getting category with products:", error);
-    res
-      .status(500)
-      .json({
-        message: "Error getting category with products",
-        error: error.message,
-      });
+    res.status(500).json({
+      message: "Error getting category with products",
+      error: error.message,
+    });
   }
 };
 
@@ -273,11 +269,68 @@ export const updateProductCategories = async (req, res) => {
       .json({ message: "Product categories updated successfully", product });
   } catch (error) {
     console.error("Error updating product categories:", error);
-    res
-      .status(500)
-      .json({
-        message: "Error updating product categories",
-        error: error.message,
-      });
+    res.status(500).json({
+      message: "Error updating product categories",
+      error: error.message,
+    });
   }
 };
+
+//Aggregate functions in prisma like count, sum, avg, min, max can be used to perform calculations on the data in the database. These functions can be used to get insights into the data and make informed decisions.
+export const getProductStats = async (req, res) => {
+  try {
+    const stats = await prisma.product.aggregate({
+      _count: {
+        id: true,
+      },
+      _avg: {
+        price: true,
+      },
+      _min: {
+        price: true,
+      },
+      _max: {
+        price: true,
+      },
+      _sum: {
+        price: true,
+      },
+    });
+    res
+      .status(200)
+      .json({ message: "Product stats retrieved successfully", stats });
+  } catch (error) {
+    console.error("Error getting product stats:", error);
+    res.status(500).json({
+      message: "Error getting product stats",
+      error: error.message,
+    });
+  }
+};
+
+// aggregate group by
+
+export const groupProductByPrice = async (req,res) =>{
+  try{
+    const result = await prisma.product.groupBy({
+      by: ['price'],
+      _count: {
+        id:true,
+      },
+      orderBy:{
+        price:'asc'
+      },
+    })
+    res.status(200).json({
+      message: "Products grouped by price successfully",
+      result
+    });
+  }catch(error){
+    console.error("Error grouping products by price:", error);
+    res.status(500).json({
+      message: "Error grouping products by price",
+      error: error.message,
+    });
+  }
+}
+

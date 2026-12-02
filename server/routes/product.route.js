@@ -9,6 +9,8 @@ import { orderProduct } from '../controllers/product.controller.js';
 import { paginateProduct } from '../controllers/product.controller.js';
 import { createCategory } from '../controllers/product.controller.js';
 import {getCategoryWithProducts} from '../controllers/product.controller.js';
+import { getProductStats } from '../controllers/product.controller.js';
+import { groupProductByPrice } from '../controllers/product.controller.js';
 const productRouter = express.Router();
 
 // Define your product routes here
@@ -21,6 +23,8 @@ productRouter.get('/orderby', orderProduct);
 productRouter.get('/filter', filterProduct);
 productRouter.get('/paginate', paginateProduct);
 productRouter.post('/create-category', createCategory);
+productRouter.get('/groupby', groupProductByPrice);
 productRouter.put('/update-categories', updateProductCategories);
 productRouter.get('/category-with-products', getCategoryWithProducts);
+productRouter.get('/stats', getProductStats);
 export default productRouter;

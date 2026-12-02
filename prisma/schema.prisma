@@ -18,6 +18,7 @@ model product {
   price     Float
   categories Category[]
   createdAt DateTime @default(now())
+  @@index([name])
 }
 
 model User {

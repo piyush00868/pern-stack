@@ -1,5 +1,6 @@
 import { prisma } from "../../configs/db.js";
 
+// Create a new order
 export const createOrder = async (req, res) => {
   try {
     const { price, userId } = req.body;
