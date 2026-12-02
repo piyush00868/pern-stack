@@ -16,6 +16,7 @@ model product {
   id        Int      @id @default(autoincrement())
   name      String
   price     Float
+  categories Category[]
   createdAt DateTime @default(now())
 }
 
@@ -24,6 +25,7 @@ model User {
   name String
   email String @unique
   age Int?
+  profile Profile?
   order Order[]
 }
 
@@ -32,4 +34,17 @@ model Order {
   price Float
   userId String
   user User @relation(fields:[userId], references:[id]) 
+}
+
+model Profile {
+  id Int @id @default(autoincrement())
+  bio String?
+  userId String @unique
+  user User @relation(fields:[userId], references:[id])
+}
+
+model Category {
+  id Int @id @default(autoincrement())
+  name String
+  products product[]
 }

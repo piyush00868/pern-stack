@@ -1,6 +1,8 @@
 import express from 'express';
 import dotenv from 'dotenv';
 import productRouter from './server/routes/product.route.js';
+import userRouter from './server/routes/user.route.js';
+import orderRouter from './server/routes/order.route.js';
 import { connectDb } from './configs/db.js';
 dotenv.config();
 
@@ -12,6 +14,8 @@ app.get("/",(req,res)=>{
 })
 const PORT = process.env.PORT || 3000;
 app.use("/api/products", productRouter); 
+app.use("/api/users", userRouter);
+app.use("/api/orders", orderRouter);
 app.listen(PORT,()=>{
     console.log(`Server is running on port ${PORT}`);
     connectDb()

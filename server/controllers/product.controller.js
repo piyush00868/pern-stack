@@ -187,3 +187,97 @@ export const paginateProduct = async (req, res) => {
       .json({ message: "Error paginating products", error: error.message });
   }
 };
+
+// create category and product with relation
+
+export const createCategory = async (req, res) => {
+  try {
+    const { name } = req.body;
+    if (!name) {
+      return res.status(400).json({ message: "Category name is required" });
+    }
+    const category = await prisma.category.create({
+      data: {
+        name,
+      },
+    });
+    res
+      .status(201)
+      .json({ message: "Category created successfully", category });
+  } catch (error) {
+    console.error("Error creating category:", error);
+    return res
+      .status(500)
+      .json({ message: "Error creating category", error: error.message });
+  }
+};
+
+// get category with products
+
+export const getCategoryWithProducts = async (req, res) => {
+  try {
+    const categories = await prisma.category.findMany({
+      select: {
+        // Select specific fields to return
+        id: true,
+        name: true,
+        products: {
+          select: {
+            id: true,
+            name: true,
+            price: true,
+          },
+        },
+      },
+      // include: {
+      //   products: true,
+      // },
+    });
+    res
+      .status(200)
+      .json({
+        message: "Categories with products retrieved successfully",
+        categories,
+      });
+  } catch (error) {
+    console.error("Error getting category with products:", error);
+    res
+      .status(500)
+      .json({
+        message: "Error getting category with products",
+        error: error.message,
+      });
+  }
+};
+
+// update product categories
+
+export const updateProductCategories = async (req, res) => {
+  try {
+    const { productId, categoryIds } = req.body;
+    const product = await prisma.product.update({
+      where: {
+        id: Number(productId),
+      },
+      data: {
+        categories: {
+          connect: categoryIds.map((id) => ({ id: Number(id) })),
+        },
+      },
+      include: {
+        categories: true,
+      },
+    });
+    res
+      .status(200)
+      .json({ message: "Product categories updated successfully", product });
+  } catch (error) {
+    console.error("Error updating product categories:", error);
+    res
+      .status(500)
+      .json({
+        message: "Error updating product categories",
+        error: error.message,
+      });
+  }
+};
